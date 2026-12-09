@@ -2,7 +2,7 @@
 
 Solar tracker model in MATLAB/Simulink: a PID controller drives a panel to follow a moving sun angle through a limited servo.
 
-![Solar tracker block diagram](solar-tracker-block-diagram.png)
+![Solar Tracker PID model open in Simulink](solar-tracker-model.jpg)
 
 ## Overview
 
@@ -45,9 +45,13 @@ Sign convention: the sun angle enters the `Error` block's + port and the panel a
 
 ## Results
 
-![Sun angle and panel angle](solar-tracker-response.png)
+![Sun angle and panel angle](solar-tracker-figure.png)
 
-*Response reproduced from the model's own parameters and controller gains. It is a re-plot of the simulated behaviour, not a screenshot taken inside MATLAB; running `solar_tracker_pid.m` produces the real MATLAB figure from the model.*
+*Sun angle and panel angle plotted in MATLAB from this model's simulation.*
+
+![Sun angle and panel angle in the Scope](solar-tracker-scope.jpg)
+
+*Scope output from the same run.*
 
 The panel starts at rest and picks up the sun angle within the first few seconds. After that it tracks the reference to within about 6 degrees for the rest of the 20 s run, lagging slightly at the peak because the panel is a first-order system and the servo only has to work hard during the fast parts of the sweep.
 
@@ -57,10 +61,11 @@ The panel starts at rest and picks up the sun angle within the first few seconds
 | --- | --- |
 | `Solar_Tracker_PID.slx` | Simulink model |
 | `solar_tracker_pid.m` | Script that rebuilds the model, simulates it and plots the response |
-| `solar-tracker-block-diagram.png` | Block diagram of the model |
-| `solar-tracker-response.png` | Response figure |
+| `solar-tracker-model.jpg` | Model open in Simulink |
+| `solar-tracker-figure.png` | Response figure |
+| `solar-tracker-scope.jpg` | Scope output |
 
-GitHub cannot preview Simulink files, which is why the block diagram is included as an image.
+GitHub cannot preview Simulink files, which is why a screenshot of the model is included above.
 
 ## How to run
 
@@ -69,3 +74,4 @@ Requires MATLAB with Simulink (base Simulink only, no extra toolboxes).
 **Option 1, open the model:** open `Solar_Tracker_PID.slx` in Simulink and press Run. The traces appear in `Scope` and both signals are logged as `tracker_data`.
 
 **Option 2, rebuild from script:** put the folder on the MATLAB path and run `solar_tracker_pid.m`. The script creates the model from scratch, simulates it and plots the sun angle against the panel angle. Note that it deletes and recreates `Solar_Tracker_PID.slx` as part of the build.
+
